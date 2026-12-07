@@ -40,7 +40,7 @@ function translateText(string $text): string {
  $key=trim($text);
  if (isset($catalogue[$key])) return preg_replace_callback('/^(\s*)(.*?)(\s*)$/us',fn($m)=>$m[1].$catalogue[$key].$m[3],$text);
  if (preg_match('/^(\d+) destination(s?) à découvrir$/u',$key,$m)) return $m[1].' destination'.$m[2].' to discover';
- if (preg_match('/^© (\d{4}) DRIVER PRIORITY\. Tous droits réservés\.$/u',$key,$m)) return '© '.$m[1].' DRIVER PRIORITY. All rights reserved.';
+ if (preg_match('/^© (\d{4}) Driver Priority\. Tous droits réservés\.$/u',$key,$m)) return '© '.$m[1].' Driver Priority. All rights reserved.';
  return $text;
 }
 
@@ -84,9 +84,12 @@ function englishHtml(string $html): string {
    $walk=function($value,$key=null) use (&$walk) {
     if(is_array($value)) { foreach($value as $k=>$v) $value[$k]=$walk($v,$k); return $value; }
     if($key==='inLanguage') return 'en';
+    // L’entreprise et le service gardent le même identifiant dans les deux langues.
+    if($key==='@id' && is_string($value) && str_contains($value,'/#')) return $value;
     return is_string($value)?englishUrl(translateText($value)):$value;
    };
-   $script->nodeValue=json_encode($walk($data),JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
+   // Échapper l’Unicode évite que saveHTML transforme les accents du JSON en entités HTML.
+   $script->nodeValue=json_encode($walk($data),JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
   }
  }
  return $dom->saveHTML();

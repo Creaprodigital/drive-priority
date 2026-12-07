@@ -30,10 +30,10 @@ function icon($name): string {
 function accordion($items): void { foreach($items as $q=>$a) echo '<details><summary>'.e($q).'<span>+</span></summary><p>'.e($a).'</p></details>'; }
 $path=$routePath;
 $path=$path==='/'?'/':rtrim($path,'/');
-$pages=['/'=>['Chauffeur privé à Paris & en Île-de-France','Vos transferts privés, trajets professionnels et mises à disposition avec DRIVER PRIORITY. Demandez votre devis.'],'/services'=>['Nos services','Transferts aéroports, gares et chauffeur à disposition : découvrez les services DRIVER PRIORITY.'],'/faq'=>['Vos questions, nos réponses','Réservation, tarifs, bagages et transferts : préparez votre déplacement avec la FAQ DRIVER PRIORITY.'],'/contact'=>['Parlons de votre prochain trajet','Contactez DRIVE PRIORITY à Osny : demande de devis, transfert privé ou mise à disposition.'],'/vehicules'=>['Nos véhicules','Découvrez les catégories de véhicules présentées pour vos déplacements privés et professionnels.'],'/destinations'=>['Destinations & escapades avec chauffeur privé','Découvrez Paris, Versailles, Giverny, la Champagne et nos idées d’escapades au départ de Paris. Transport privé sur devis avec DRIVER PRIORITY.']];
-foreach($services as $slug=>$s) $pages['/services/'.$slug]=[$s['title'],$s['intro'].' Découvrez ce service et demandez un devis à DRIVER PRIORITY.'];
+$pages=['/'=>['Chauffeur privé à Paris & en Île-de-France','Vos transferts privés, trajets professionnels et mises à disposition avec Driver Priority. Demandez votre devis.'],'/services'=>['Nos services','Transferts aéroports, gares et chauffeur à disposition : découvrez les services Driver Priority.'],'/faq'=>['Vos questions, nos réponses','Réservation, tarifs, bagages et transferts : préparez votre déplacement avec la FAQ Driver Priority.'],'/contact'=>['Parlons de votre prochain trajet','Contactez Driver Priority à Osny : demande de devis, transfert privé ou mise à disposition.'],'/vehicules'=>['Nos véhicules','Découvrez les catégories de véhicules présentées pour vos déplacements privés et professionnels.'],'/destinations'=>['Destinations & escapades avec chauffeur privé','Découvrez Paris, Versailles, Giverny, la Champagne et nos idées d’escapades au départ de Paris. Transport privé sur devis avec Driver Priority.']];
+foreach($services as $slug=>$s) $pages['/services/'.$slug]=[$s['title'],$s['intro'].' Découvrez ce service et demandez un devis à Driver Priority.'];
 foreach($legal as $slug=>$s) $pages['/'.$slug]=[$s['title'],$s['intro']];
-foreach($destinations as $slug=>$d) $pages['/destinations/'.$slug]=[$d['title'],$d['intro'].' Préparez votre transport privé vers cette destination avec DRIVER PRIORITY, sur devis.'];
+foreach($destinations as $slug=>$d) $pages['/destinations/'.$slug]=[$d['title'],$d['intro'].' Préparez votre transport privé vers cette destination avec Driver Priority, sur devis.'];
 foreach($guides as $slug=>$g) $pages['/guides/'.$slug]=[$g['title'],$g['description']];
 $pages['/guides']=['Chauffeur privé VAN : guides pratiques','Guides chauffeur privé VAN à Paris : visites, transferts aéroports et gares, bagages, rendez-vous et demande de devis.'];
 $guideSlug=str_starts_with($path,'/guides/')?substr($path,8):'';
@@ -51,7 +51,7 @@ if($path==='/sitemap.xml') {
  echo '</urlset>'; exit;
 }
 if($path==='/robots.txt') { header('Content-Type: text/plain'); echo "User-agent: *\nAllow: /\nSitemap: ".$site['url']."/sitemap.xml\n"; exit; }
-$notfound=!isset($pages[$path]) || ($lang==='en' && !in_array($requestPath,$englishRoutes,true)); if($notfound) { http_response_code(404); $pages[$path]=['Page introuvable','Cette page n’existe pas. Retrouvez les services de DRIVER PRIORITY.']; }
+$notfound=!isset($pages[$path]) || ($lang==='en' && !in_array($requestPath,$englishRoutes,true)); if($notfound) { http_response_code(404); $pages[$path]=['Page introuvable','Cette page n’existe pas. Retrouvez les services de Driver Priority.']; }
 header('Content-Language: '.$lang);
 header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: strict-origin-when-cross-origin'); header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
 $data=[]; $errors=[]; $sent=false;
@@ -62,6 +62,7 @@ if($path==='/contact') {
  else { $sent=$_SESSION['sent']??false; unset($_SESSION['sent']); }
 }
 [$title,$description]=$pages[$path]; $home=$path==='/';
+require __DIR__.'/src/seo.php';
 if($lang==='en') ob_start('englishHtml');
 require __DIR__.'/templates/header.php';
 if($home) require __DIR__.'/templates/home.php';
@@ -69,7 +70,7 @@ elseif($path==='/destinations') require __DIR__.'/templates/destinations.php';
 elseif($path==='/guides') require __DIR__.'/templates/guides.php';
 elseif($guide) require __DIR__.'/templates/guide.php';
 elseif($destination) require __DIR__.'/templates/destination.php';
-else { echo '<section class="page-banner"><div class="container"><nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span><span>'.e($title).'</span></nav><p class="eyebrow">DRIVER PRIORITY · CHAUFFEUR PRIVÉ</p><h1>'.e($title).'</h1><p>'.e($description).'</p></div></section>'; }
+else { echo '<section class="page-banner"><div class="container"><nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span>'.(str_starts_with($path,'/services/')?'<a href="/services">Nos services</a><span>/</span>':'').'<span>'.e($title).'</span></nav><p class="eyebrow">Driver Priority · CHAUFFEUR PRIVÉ</p><h1>'.e($title).'</h1><p>'.e($description).'</p></div></section>'; }
 if($path==='/services') { echo '<section class="section container"><div class="section-heading"><p class="eyebrow">CHAQUE TRAJET MÉRITE UNE ATTENTION PARTICULIÈRE</p><h2>Un service, pour chaque occasion.</h2><p>Le confort d’un chauffeur privé, la liberté de choisir votre destination.</p></div>'; require __DIR__.'/templates/service-cards.php'; echo '</section>'; }
 $slug=substr($path,10);
 if(str_starts_with($path,'/services/') && isset($services[$slug])) { $s=$services[$slug]; echo '<section class="section container detail-grid"><div><p class="eyebrow">'.e($s['eyebrow']).'</p><h2>'.e($s['intro']).'</h2><p>'.e($s['text']).'</p><div class="benefit-list"><p>'.icon('diamond').' Un trajet privé, pensé pour vous</p><p>'.icon('shield').' Des modalités définies avant confirmation</p><p>'.icon('people').' Un véhicule adapté à vos besoins</p></div><a class="button" href="/contact?service='.rawurlencode($s['title']).'">Demander un devis '.icon('arrow').'</a></div><aside class="destination-panel"><span class="large-icon">'.icon($s['icon']).'</span><h3>'.($slug==='mise-a-disposition'?'À votre rythme':'Vos points de départ et d’arrivée').'</h3><ul>'; foreach($s['places'] as $place) echo '<li>'.e($place).'</li>'; echo '</ul><p>Disponibilité et conditions à confirmer lors de votre demande.</p></aside></section><section class="section soft"><div class="container narrow"><p class="eyebrow">BIEN PRÉPARER VOTRE TRAJET</p><h2>Vos questions sur ce service</h2>'; accordion($s['faq']); echo '</div></section>'; }

@@ -101,3 +101,5 @@ $destinations = [
   'alt'=>'Illustration évoquant le château rose et les jardins d’un parc de loisirs à Marne-la-Vallée',
  ],
 ];
+$destinationDetails=require __DIR__.'/destination-details.php';
+foreach($destinationDetails as $slug=>$details) $destinations[$slug]=array_merge($destinations[$slug],$details);

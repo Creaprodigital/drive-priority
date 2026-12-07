@@ -51,6 +51,7 @@ class Smoke(unittest.TestCase):
   cls.thread=threading.Thread(target=smtp,daemon=True); cls.thread.start()
   for port,enabled in [(8090,False),(8091,True)]:
    env=os.environ.copy(); env['CONTACT_RATE_DIR']=str(cls.tmp/f'rates-{port}')
+   env.pop('SITE_URL',None)
    for k in ['SMTP_HOST','SMTP_FROM','CONTACT_TO','SMTP_USER','SMTP_PASSWORD']:env.pop(k,None)
    if enabled:env.update(SMTP_HOST='localhost',SMTP_PORT='25252',SMTP_SECURITY='ssl',SMTP_FROM='site@example.test',CONTACT_TO='office@example.test')
    log=open(cls.tmp/f'php-{port}.log','w'); proc=subprocess.Popen([PHP,'-d',f'openssl.cafile={cert}','-S',f'127.0.0.1:{port}','router.php'],cwd=ROOT,env=env,stdout=log,stderr=log); cls.processes.append((proc,log))
@@ -73,6 +74,59 @@ class Smoke(unittest.TestCase):
   self.assertEqual(len(titles),56)
   self.assertEqual(c.get('/inconnue')[0],404)
   for path in ['/config/site.php','/.env','/vendor/phpmailer/SMTP.php','/tests/smoke.py','/README.md'] : self.assertEqual(c.get(path)[0],404)
+ def test_public_url_configuration(self):
+  for configured,expected in [
+   ('','https://drive-priority.fr'),
+   ('http://localhost:8080','https://drive-priority.fr'),
+   ('https://localhost:8080','https://drive-priority.fr'),
+   ('https://127.0.0.1','https://drive-priority.fr'),
+   ('https://preview.local','https://drive-priority.fr'),
+   ('https://drive-priority.fr/path?x=1','https://drive-priority.fr'),
+   ('https://user:password@drive-priority.fr','https://drive-priority.fr'),
+   ('https://www.drive-priority.fr/','https://www.drive-priority.fr'),
+  ]:
+   with self.subTest(configured=configured):
+    result=subprocess.run([PHP,'-r',"$site=require 'config/site.php'; echo $site['url'];"],cwd=ROOT,env={**os.environ,'SITE_URL':configured},capture_output=True,text=True,check=True)
+    self.assertEqual(result.stdout,expected)
+ def test_seo_urls_and_structured_data(self):
+  c=Client(8090); origin='https://drive-priority.fr'
+  self.assertEqual(c.get('/robots.txt')[1],f'User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n')
+  sitemap=ET.fromstring(c.get('/sitemap.xml')[1]); image_paths=set()
+  for entry in sitemap:
+   for node in entry:
+    self.assertTrue((node.text if node.tag.endswith('loc') else node.attrib['href']).startswith(origin+'/'))
+   public_url=entry[0].text; path=parse.urlparse(public_url).path
+   status,body=c.get(path)
+   self.assertEqual(status,200)
+   self.assertNotIn('localhost',body)
+   self.assertEqual(re.search(r'rel="canonical" href="([^"]+)"',body)[1],public_url)
+   self.assertEqual(re.search(r'property="og:url" content="([^"]+)"',body)[1],public_url)
+   image=html.unescape(re.search(r'property="og:image" content="([^"]+)"',body)[1])
+   self.assertTrue(image.startswith(origin+'/assets/')); image_paths.add(image[len(origin):])
+   graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',body,re.S)[1])['@graph']
+   types={item['@type']:item for item in graph}
+   self.assertEqual(types['LocalBusiness']['address']['postalCode'],'95520')
+   self.assertEqual(types['LocalBusiness']['identifier']['value'],'94283715400015')
+   self.assertEqual(types['TaxiService']['provider']['@id'],types['LocalBusiness']['@id'])
+   if path not in ['/','/en']:
+    crumbs=types['BreadcrumbList']['itemListElement']
+    self.assertEqual(crumbs[-1]['item'],public_url)
+    self.assertEqual([x['position'] for x in crumbs],list(range(1,len(crumbs)+1)))
+   if '/services/' in path or '/guides/' in path or '/destinations/' in path or path in ['/faq','/en/faq']:
+    questions=types['FAQPage']['mainEntity']
+    self.assertEqual(len(questions),len(re.findall('<details[ >]',body)))
+    plain=html.unescape(re.sub('<[^>]+>','',body))
+    for question in questions:
+     self.assertIn(question['name'],plain)
+     self.assertIn(question['acceptedAnswer']['text'],plain)
+   else:self.assertNotIn('FAQPage',types)
+   footer=re.search(r'<footer.*?</footer>',body,re.S)[0]
+   self.assertIn('8 rue de Cergy',footer);self.assertIn('94283715400015',footer)
+  for image in image_paths:self.assertEqual(c.opener.open(c.base+image).status,200)
+  body=c.get('/destinations/versailles')[1]
+  self.assertIn('Chauffeur privé Paris → Versailles | Driver Priority',body)
+  self.assertIn('hors Île-de-France',c.get('/services/transfert-aeroports')[1])
+  self.assertIn('noindex, follow',c.get('/inconnue')[1])
  def test_cache_headers_and_versioned_backgrounds(self):
   c=Client(8090)
   response=c.opener.open(c.base+'/')

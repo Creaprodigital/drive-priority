@@ -1,7 +1,7 @@
 <?php
 $legal = [
  'mentions-legales'=>['title'=>'Mentions légales','intro'=>'Les informations relatives à l’éditeur et à l’utilisation de ce site.','sections'=>[
- 'Identification de l’éditeur'=>'Le site DRIVER PRIORITY est édité par __COMPANY__, __ADDRESS__. Téléphone : __PHONE__. Email : __EMAIL__.',
+ 'Identification de l’éditeur'=>'Le site Driver Priority est édité par __COMPANY__, __ADDRESS__. Téléphone : __PHONE__. Email : __EMAIL__.',
  'Immatriculation et capital'=>'SIREN : __SIREN__. SIRET : __SIRET__. Capital social déclaré : __CAPITAL__. TVA intracommunautaire : __VAT__.',
  'Informations à compléter'=>'À compléter avant publication : forme juridique, RCS et ville d’immatriculation, responsable de publication, numéro d’inscription au registre VTC et informations réglementaires applicables.',
  'Hébergement'=>'Hébergeur annoncé : Hostinger. À compléter avant publication : entité contractante exacte, adresse et coordonnées légales vérifiées à partir du contrat d’hébergement et des mentions légales officielles. Ces coordonnées ne sont pas présumées vérifiées.',
