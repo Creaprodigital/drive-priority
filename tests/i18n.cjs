@@ -8,7 +8,8 @@ const { chromium } = require('playwright');
   const response = await page.request.get(base + '/sitemap.xml');
   const sitemap = await response.text();
   const routes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(item => new URL(item[1]).pathname);
-  if (routes.length !== 56 || routes.filter(route => route.startsWith('/en')).length !== 28) throw Error('Sitemap bilingue incomplet');
+  if (routes.length !== 50 || routes.filter(route => route.startsWith('/en')).length !== 25) throw Error('Sitemap bilingue incomplet');
+  routes.push('/mentions-legales','/politique-confidentialite','/cgv','/en/legal-notice','/en/privacy-policy','/en/terms-and-conditions');
   const checkedLinks = new Set();
   for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });

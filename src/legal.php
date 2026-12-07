@@ -1,7 +1,7 @@
 <?php
 $legal = [
  'mentions-legales'=>['title'=>'Mentions légales','intro'=>'Les informations relatives à l’éditeur et à l’utilisation de ce site.','sections'=>[
- 'Identification de l’éditeur'=>'Le site Driver Priority est édité par __COMPANY__, __ADDRESS__. Téléphone : __PHONE__. Email : __EMAIL__.',
+ 'Identification de l’éditeur'=>'Le site Drive Priority est édité par __COMPANY__, __ADDRESS__. Téléphone : __PHONE__. Email : __EMAIL__.',
  'Immatriculation et capital'=>'SIREN : __SIREN__. SIRET : __SIRET__. Capital social déclaré : __CAPITAL__. TVA intracommunautaire : __VAT__.',
  'Informations à compléter'=>'À compléter avant publication : forme juridique, RCS et ville d’immatriculation, responsable de publication, numéro d’inscription au registre VTC et informations réglementaires applicables.',
  'Hébergement'=>'Hébergeur annoncé : Hostinger. À compléter avant publication : entité contractante exacte, adresse et coordonnées légales vérifiées à partir du contrat d’hébergement et des mentions légales officielles. Ces coordonnées ne sont pas présumées vérifiées.',
@@ -19,7 +19,7 @@ $legal = [
  'Vos droits'=>'Selon les conditions prévues par le RGPD, vous pouvez demander l’accès, la rectification, l’effacement, la limitation, la portabilité et vous opposer à certains traitements. Écrivez à __COMPANY__ par email à __EMAIL__, à l’adresse postale indiquée ou appelez pour connaître les modalités de votre demande. Une vérification proportionnée de votre identité peut être nécessaire. Vous pouvez déposer une réclamation auprès de la CNIL : www.cnil.fr.',
  'Cookies'=>'Le site utilise uniquement un cookie technique de session nécessaire à la sécurité du formulaire. Il ne charge aucun traceur non essentiel : aucun bandeau de consentement publicitaire n’est donc activé. Si de tels traceurs sont ajoutés, ils devront être bloqués avant consentement et proposer un refus aussi accessible que l’acceptation.',
  'Mise à jour'=>'Dernière mise à jour : 10 novembre 2026. Les points signalés « À compléter avant publication » doivent être vérifiés par l’exploitant.']],
- 'cgv'=>['title'=>'Conditions générales de vente','intro'=>'Projet de CGV à valider avant publication et avant toute utilisation contractuelle.','sections'=>[
+ 'cgv'=>['title'=>'Conditions générales de vente','intro'=>'Informations sur les demandes de réservation, les devis et les conditions des prestations de transport avec chauffeur.','sections'=>[
  'Objet et champ d’application'=>'Le présent projet concerne les prestations de chauffeur privé VTC proposées par __COMPANY__. Il doit être adapté aux prestations effectivement commercialisées et validé avant utilisation.',
  'Identification du prestataire'=>'__COMPANY__, __ADDRESS__. SIREN __SIREN__ ; SIRET __SIRET__ ; TVA __VAT__ ; capital déclaré __CAPITAL__. Téléphone : __PHONE__. Email : __EMAIL__. Les informations légales manquantes sont à compléter dans les mentions légales.',
  'Description des prestations'=>'Transferts aéroports, transferts gares et mises à disposition sur demande. Le trajet, la durée, la capacité et les équipements sont définis dans la proposition acceptée.',
@@ -40,3 +40,6 @@ $legal = [
  'Protection des données'=>'Les données nécessaires à la demande et à l’exécution des prestations sont traitées selon la politique de confidentialité du site. Aucune prospection n’est autorisée par la simple demande de devis.',
  'Droit applicable et litiges'=>'Le droit français s’applique sous réserve des protections impératives applicables au client. Les voies de recours et la compétence juridictionnelle sont déterminées par la loi. Ce projet nécessite une validation juridique et commerciale.']],
 ];
+// Ne retirer une route qu’après validation de toutes les informations du document.
+// Les pages restent consultables et explorables afin que les moteurs lisent le noindex.
+$legalDraftRoutes=['/mentions-legales','/politique-confidentialite','/cgv'];

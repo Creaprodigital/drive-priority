@@ -24,9 +24,9 @@ if (filter_var($configuredUrl,FILTER_VALIDATE_URL)
 }
 
 return [
- 'brand'=>'Driver Priority', 'company'=>'DRIVE PRIORITY',
+ 'brand'=>'Drive Priority', 'company'=>'DRIVE PRIORITY',
  'siren'=>'942837154', 'siret'=>'94283715400015', 'capital'=>'1 000,00 €', 'vat'=>'FR10942837154',
- 'address'=>'8 rue de Cergy, 95520 Osny, France', 'phone'=>'+33 6 08 05 62 75', 'tel'=>'+33608056275', 'email'=>'drivepriority1@icloud.com',
+ 'address'=>'8 rue de Cergy, 95520 Osny, France', 'phone'=>'+33 6 08 05 62 75', 'tel'=>'+33608056275', 'email'=>'contact@drive-priority.fr',
  'postal_address'=>['streetAddress'=>'8 rue de Cergy','postalCode'=>'95520','addressLocality'=>'Osny','addressRegion'=>'Île-de-France','addressCountry'=>'FR'],
  'url'=>$publicUrl,
  'updated'=>'10 novembre 2026',

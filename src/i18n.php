@@ -40,7 +40,7 @@ function translateText(string $text): string {
  $key=trim($text);
  if (isset($catalogue[$key])) return preg_replace_callback('/^(\s*)(.*?)(\s*)$/us',fn($m)=>$m[1].$catalogue[$key].$m[3],$text);
  if (preg_match('/^(\d+) destination(s?) à découvrir$/u',$key,$m)) return $m[1].' destination'.$m[2].' to discover';
- if (preg_match('/^© (\d{4}) Driver Priority\. Tous droits réservés\.$/u',$key,$m)) return '© '.$m[1].' Driver Priority. All rights reserved.';
+ if (preg_match('/^© (\d{4}) Drive Priority\. Tous droits réservés\.$/u',$key,$m)) return '© '.$m[1].' Drive Priority. All rights reserved.';
  return $text;
 }
 

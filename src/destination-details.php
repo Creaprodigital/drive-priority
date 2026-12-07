@@ -114,7 +114,7 @@ return [
  'disneyland-paris'=>[
   'sections'=>[
    'Préparer votre trajet depuis Paris'=>'Un transfert Paris–Disneyland Paris doit distinguer l’arrivée aux parcs de celle à un hôtel de Marne-la-Vallée. Communiquez le nom exact de l’établissement, car les accès et points de dépose peuvent différer. Pour un départ depuis CDG ou Orly, indiquez également le numéro du vol, l’heure d’arrivée et les bagages ; le programme sera préparé à partir de ces informations plutôt que d’un départ depuis le centre de Paris.',
-   'Organiser les visites et le retour'=>'Les spectacles et horaires de fermeture peuvent conduire à une reprise tardive. Vérifiez le programme de votre journée avant de fixer le retour et prévoyez le temps nécessaire pour rejoindre le rendez-vous depuis les sorties. Pour les enfants, précisez l’âge, les sièges souhaités et le nombre de poussettes. Les chambres, billets et prestations Disney restent indépendants : le devis de Driver Priority porte sur le transport convenu.',
+   'Organiser les visites et le retour'=>'Les spectacles et horaires de fermeture peuvent conduire à une reprise tardive. Vérifiez le programme de votre journée avant de fixer le retour et prévoyez le temps nécessaire pour rejoindre le rendez-vous depuis les sorties. Pour les enfants, précisez l’âge, les sièges souhaités et le nombre de poussettes. Les chambres, billets et prestations Disney restent indépendants : le devis de Drive Priority porte sur le transport convenu.',
   ],
   'faq'=>[
    'Peut-on aller directement de l’aéroport à l’hôtel ?'=>'Indiquez l’aéroport, votre vol et l’hôtel exact pour demander ce trajet. La disponibilité, le véhicule et le prix seront confirmés sur devis.',
