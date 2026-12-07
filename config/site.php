@@ -36,5 +36,5 @@ return [
  'address'=>'8 rue de Cergy, 95520 Osny, France', 'phone'=>'+33 6 08 05 62 75', 'tel'=>'+33608056275', 'email'=>'contact@drive-priority.fr',
  'postal_address'=>['streetAddress'=>'8 rue de Cergy','postalCode'=>'95520','addressLocality'=>'Osny','addressRegion'=>'Île-de-France','addressCountry'=>'FR'],
  'url'=>$publicUrl,
- 'updated'=>'10 novembre 2026',
+ 'updated'=>'7 décembre 2026',
 ];
