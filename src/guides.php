@@ -2,7 +2,7 @@
 $guides = [
  'chauffeur-prive-van-paris'=>[
   'title'=>'Chauffeur privé VAN à Paris : préparer vos visites',
-  'description'=>'Préparez vos visites de Paris avec un chauffeur privé VAN : itinéraire, passagers, bagages, arrêts et réservation sur devis avec DRIVER PRIORITY.',
+  'description'=>'Préparez vos visites de Paris avec un chauffeur privé VAN : itinéraire, passagers, bagages, arrêts et réservation sur devis avec Driver Priority.',
   'label'=>'VISITER PARIS','image'=>'destination-paris','service'=>'Mise à disposition',
   'intro'=>'Visiter Paris à plusieurs demande de penser autant au parcours qu’au confort des déplacements. Un chauffeur privé VAN peut faciliter les trajets entre votre hôtel, les monuments et les quartiers que vous souhaitez découvrir. Voici les points à préciser pour construire un programme réaliste.',
   'sections'=>[
@@ -20,7 +20,7 @@ $guides = [
    ],
    'Réserver les visites et préparer les rendez-vous'=>[
     'Les billets des musées, monuments et activités ne sont pas inclus par défaut dans le transport. Vérifiez les créneaux et les conditions d’entrée auprès des exploitants, puis communiquez vos horaires afin d’organiser les déplacements autour de ces réservations.',
-    'Pour demander un chauffeur privé VAN à Paris, transmettez la date, l’adresse de départ, le nombre de voyageurs, les bagages et les étapes envisagées. DRIVER PRIORITY étudie la disponibilité et vous précise le prix et les conditions. L’envoi d’une demande ne vaut pas confirmation de réservation.',
+    'Pour demander un chauffeur privé VAN à Paris, transmettez la date, l’adresse de départ, le nombre de voyageurs, les bagages et les étapes envisagées. Driver Priority étudie la disponibilité et vous précise le prix et les conditions. L’envoi d’une demande ne vaut pas confirmation de réservation.',
    ],
   ],
   'faq'=>[
@@ -45,7 +45,7 @@ $guides = [
    ],
    'Convenir du rendez-vous et de l’attente'=>[
     'Le point de rencontre doit être convenu lors de la confirmation. À l’arrivée, les formalités, la récupération des bagages et les accès aux terminaux peuvent modifier le moment où vous êtes prêt à rejoindre le véhicule. Gardez un moyen de contact utilisable.',
-    'Le suivi de vol, l’accueil avec pancarte, l’attente gratuite ou une adaptation sans frais ne sont pas promis par défaut. Demandez les modalités applicables et prévenez DRIVER PRIORITY dès que possible si votre vol ou votre programme change.',
+    'Le suivi de vol, l’accueil avec pancarte, l’attente gratuite ou une adaptation sans frais ne sont pas promis par défaut. Demandez les modalités applicables et prévenez Driver Priority dès que possible si votre vol ou votre programme change.',
    ],
    'Demander un devis complet'=>[
     'Précisez les adresses, la date, l’horaire souhaité, le vol, les passagers et les bagages. Si vous souhaitez un aller-retour, détaillez les deux trajets. Le devis doit préciser le prix et le périmètre du transfert, ainsi que les éventuelles conditions d’attente ou de modification.',
@@ -74,7 +74,7 @@ $guides = [
    ],
    'Se retrouver sans ambiguïté'=>[
     'Les gares comportent plusieurs sorties et des zones de dépose réglementées. Définissez le point de rencontre avec le prestataire avant le trajet. Il ne faut pas présumer qu’un véhicule peut attendre devant n’importe quelle sortie ou accéder au quai.',
-    'En cas de retard du train ou de changement d’horaire, prévenez DRIVER PRIORITY. Le suivi du train et les modalités d’attente ne sont pas garantis automatiquement ; les possibilités d’adaptation et leurs conditions doivent être convenues.',
+    'En cas de retard du train ou de changement d’horaire, prévenez Driver Priority. Le suivi du train et les modalités d’attente ne sont pas garantis automatiquement ; les possibilités d’adaptation et leurs conditions doivent être convenues.',
    ],
    'Organiser une correspondance ou plusieurs étapes'=>[
     'Une correspondance entre deux gares, ou entre une gare et un aéroport, nécessite une marge réaliste. Les formalités, l’embarquement et les conditions de circulation doivent être pris en compte. Aucun temps de correspondance n’est garanti sans étude du trajet.',

@@ -9,7 +9,7 @@ PHP 8.2+ avec `session`, `openssl`, `mbstring`, `dom` ; Python 3 et OpenSSL pour
 Depuis la racine du dépôt :
 
 ```sh
-php -S 0.0.0.0:8080 router.php
+php -S 0.0.0.0:3000 router.php
 ```
 
 Dans l’environnement cloud préparé, PHP est accessible via `/workspace/.tools/bin/php`. Les bibliothèques système nécessaires sont extraites localement, sans modification du système.
@@ -24,7 +24,7 @@ Les tests démarrent deux serveurs PHP temporaires et un SMTP TLS local avec cer
 
 Les coordonnées de l’entreprise sont centralisées dans `config/site.php`. Injecter les variables documentées dans `.env.example` au processus PHP. Ce fichier n’est pas chargé automatiquement. Sur un hébergement mutualisé, copier `config/local.example.php` vers `config/local.php` et compléter ce fichier privé directement sur le serveur ; il est ignoré par Git. Les variables du processus ont priorité.
 
-- `SITE_URL` : URL HTTPS définitive pour canonical, Open Graph et sitemap. Par défaut, URL locale de développement.
+- `SITE_URL` : origine HTTPS publique pour canonical, Open Graph, hreflang, données structurées et sitemap. Par défaut : `https://drive-priority.fr`. Les valeurs locales, HTTP ou non valides retombent sur cette origine publique. Les URL sont calculées en PHP à chaque requête ; aucun build statique n’est nécessaire. Ne pas utiliser l’en-tête Host de la requête pour les URL SEO.
 - `SMTP_HOST`, `SMTP_PORT` (587 par défaut), `SMTP_SECURITY` (`tls` ou `ssl`), `SMTP_USER`, `SMTP_PASSWORD` : paramètres du fournisseur de messagerie réel.
 - `SMTP_FROM` : adresse expéditrice autorisée ; `CONTACT_TO` : destinataire des demandes. Aucune adresse n’est inventée ou préconfigurée.
 - `CONTACT_RATE_DIR` : répertoire privé, accessible en écriture, hors de la racine web. À défaut : répertoire système temporaire. Chaque adresse réseau est limitée à 5 tentatives valides par heure, y compris en cas d’échec SMTP ; ce compteur résiste aux changements de session. Ne pas activer un proxy de confiance sans adapter l’identification réseau à la configuration réelle.
@@ -49,7 +49,7 @@ Les pages juridiques sont des projets. Vérifier forme juridique, RCS, responsab
 
 Le site n’est ni publié sur Hostinger ni poussé sur GitHub par cette livraison.
 
-Contrôles navigateur facultatifs (serveur 8080 actif) :
+Contrôles navigateur facultatifs (serveur 3000 actif) :
 
 ```sh
 NODE_PATH=/workspace/.tools/browser/node_modules node tests/browser.cjs
@@ -77,11 +77,11 @@ La rubrique DESTINATIONS du menu ouvre une galerie originale noir et or avec 12 
 
 Chaque destination dispose de sa fiche (`/destinations/<slug>`), de métadonnées et d’une entrée dans le sitemap. Les images WebP sont versionnées et chargées progressivement. Les filtres fonctionnent au clavier ; sans JavaScript, toutes les destinations restent accessibles. Les devis préremplissent le service et l’objet du formulaire Contact, sans ajouter de réservation ni paiement automatique. Aucun billet, guide, dégustation ou partenariat commercial n’est présumé inclus.
 
-Test fonctionnel supplémentaire : `NODE_PATH=/workspace/.tools/browser/node_modules node tests/destinations.cjs` (serveur PHP sur le port 8080 actif). Vérifie les 12 fiches, les images et leur versionnement, 7 largeurs d’écran, les filtres clavier, le menu actif, le devis prérempli et échappé et l’accès sans JavaScript.
+Test fonctionnel supplémentaire : `NODE_PATH=/workspace/.tools/browser/node_modules node tests/destinations.cjs` (serveur PHP sur le port 3000 actif). Vérifie les 12 fiches, les images et leur versionnement, 7 largeurs d’écran, les filtres clavier, le menu actif, le devis prérempli et échappé et l’accès sans JavaScript.
 
 ## Guides SEO et version anglaise
 
-Le footer affiche uniquement les coordonnées de contact, sans adresse postale. L’adresse légale reste dans la page Contact, les mentions légales et les données structurées de l’entreprise.
+Le footer affiche les coordonnées déjà renseignées dans le projet : DRIVE PRIORITY, 8 rue de Cergy, 95520 Osny, France, SIRET 94283715400015. « Driver Priority » est la marque publique ; « DRIVE PRIORITY » reste la raison sociale dans les informations légales. L’adresse et le SIRET doivent être maintenus à jour dans `config/site.php`.
 
 `/guides` présente trois articles originaux autour de « chauffeur privé VAN » : visites de Paris, transferts aéroports et transferts gares. Chaque guide comprend des conseils pratiques, un sommaire, des questions fréquentes, des liens internes, une demande de devis et des données structurées Article. Les textes ne promettent pas de prix, d’attente gratuite ni de prestations non confirmées.
 
@@ -91,4 +91,23 @@ La traduction est produite côté serveur à partir du catalogue éditorial `src
 
 Toute nouvelle formulation française doit recevoir une entrée anglaise dans ce catalogue. Les paragraphes des pages juridiques sont également traduits et restent des projets à compléter et valider ; la traduction ne remplace pas une validation juridique. Les traductions ne modifient pas les conditions commerciales.
 
-Validation : `PHP_BIN=/workspace/.tools/bin/php python3 tests/smoke.py` exécute 9 tests, dont SMTP TLS local en français et en anglais et préservation/échappement des saisies. `NODE_PATH=/workspace/.tools/browser/node_modules node tests/i18n.cjs` vérifie les 56 pages sur 6 largeurs, les canonical/hreflang, les liens, le footer, les langues équivalentes, les filtres et le devis prérempli anglais. Les autres tests navigateur et de cache restent disponibles.
+Validation : `PHP_BIN=/workspace/.tools/bin/php python3 tests/smoke.py` exécute 11 tests, dont SMTP TLS local en français et en anglais et préservation/échappement des saisies. `NODE_PATH=/workspace/.tools/browser/node_modules node tests/i18n.cjs` vérifie les 56 pages sur 6 largeurs, les canonical/hreflang, les liens, le footer, les langues équivalentes, les filtres et le devis prérempli anglais. Les autres tests navigateur et de cache restent disponibles.
+
+## Correctif SEO — décembre 2026
+
+La valeur par défaut de `SITE_URL` est désormais `https://drive-priority.fr`. Même si une ancienne variable contient `http://localhost:8080`, les URL SEO utilisent le domaine public. `.env.example` n’est toujours pas chargé automatiquement. Sur Hostinger, renseigner également `SITE_URL=https://drive-priority.fr` dans la configuration PHP ou `config/local.php` pour aligner la configuration effective. Ne pas écraser les paramètres SMTP et autres valeurs privées existantes.
+
+Les titres de recherche sont définis dans `src/seo.php`, séparément des H1 et libellés de navigation. Les 12 destinations disposent de conseils de trajet et de questions propres à chaque destination dans `src/destination-details.php`, traduits via le catalogue anglais. Les pages qui affichent une FAQ fournissent le même contenu dans FAQPage. Le graphe JSON-LD comporte LocalBusiness avec PostalAddress, TaxiService et BreadcrumbList sur les pages internes. Les identifiants de l’entreprise et du service restent identiques entre les langues. Les pages 404 sont en noindex. Beauvais-Tillé est situé explicitement dans l’Oise, hors Île-de-France.
+
+Ces balises aident les moteurs à interpréter le contenu ; elles ne garantissent pas une indexation, une position ni un résultat enrichi. Aucun montant ni avis client n’est ajouté sans information réelle fournie par l’exploitant. L’adresse iCloud reste utilisée tant qu’une boîte professionnelle fonctionnelle n’est pas disponible.
+
+Après validation locale :
+
+1. Sauvegarder les fichiers du site en production, puis transférer le correctif dans le dossier web existant en conservant `config/local.php` et les secrets SMTP. L’application PHP n’a pas d’étape npm de build.
+2. Mettre à jour la valeur effective de `SITE_URL` et purger le cache Hostinger/LiteSpeed/CDN. Si nécessaire, actualiser OPcache selon la procédure de l’hébergeur.
+3. Vérifier la source de `/`, `/services/transfert-aeroports`, `/destinations/versailles` et leurs équivalents anglais : canonical, og:url, og:image et hreflang doivent commencer par `https://drive-priority.fr`.
+4. Vérifier `/robots.txt` et les 56 entrées de `/sitemap.xml`, ainsi que l’accès public à une image Open Graph. Aucune URL localhost ne doit rester dans ces réponses.
+5. Dans la propriété vérifiée Google Search Console de `https://drive-priority.fr/` (ou la propriété de domaine), ouvrir **Sitemaps**, soumettre `https://drive-priority.fr/sitemap.xml`, puis vérifier le statut. Utiliser ensuite l’inspection d’URL pour demander l’indexation de l’accueil et des pages prioritaires. Une soumission du sitemap n’est pas une garantie d’indexation immédiate.
+6. Créer ou revendiquer la fiche Google Business Profile avec la marque Driver Priority, la bonne catégorie et les zones réellement desservies. Si l’adresse n’accueille pas le public, la masquer sur la fiche et configurer une activité de zone desservie. Terminer la vérification demandée par Google avant d’intégrer des avis réels, leur source et leur lien.
+
+Les tests locaux ne constituent pas une preuve de mise en ligne sur Hostinger ni de soumission dans Search Console. Ces deux opérations nécessitent les accès aux services concernés.

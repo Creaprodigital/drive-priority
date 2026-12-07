@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  const base = 'http://localhost:8080';
+  const base = 'http://localhost:3000';
   const response = await page.request.get(base + '/sitemap.xml');
   const sitemap = await response.text();
   const routes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(item => new URL(item[1]).pathname);
@@ -19,8 +19,8 @@ const { chromium } = require('playwright');
       if (await page.locator('html').getAttribute('lang') !== (english ? 'en' : 'fr')) throw Error('Langue ' + route);
       if (await page.locator('h1').count() !== 1) throw Error('H1 ' + route);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw Error('Débordement ' + width + route);
-      if ((await page.locator('footer').innerText()).includes('8 rue de Cergy')) throw Error('Adresse dans le footer');
-      if (await page.locator('link[rel="canonical"]').getAttribute('href') !== 'http://localhost:8080' + route) throw Error('Canonical ' + route);
+      if (!(await page.locator('footer').innerText()).includes('8 rue de Cergy') || !(await page.locator('footer').innerText()).includes('94283715400015')) throw Error('Coordonnées légales absentes du footer');
+      if (await page.locator('link[rel="canonical"]').getAttribute('href') !== 'https://drive-priority.fr' + route) throw Error('Canonical ' + route);
       for (const language of ['fr', 'en', 'x-default']) {
         if (await page.locator('link[hreflang="' + language + '"]').count() !== 1) throw Error('Hreflang ' + route);
       }
@@ -58,5 +58,5 @@ const { chromium } = require('playwright');
   await page.screenshot({path:'/tmp/english-guide-mobile.png'});
   if (errors.length) throw Error(errors.join('\n'));
   await browser.close();
-  console.log('PASS: 56 pages × 6 largeurs, canonical/hreflang, liens, footer sans adresse, langues équivalentes, guides et filtres anglais, devis prérempli.');
+  console.log('PASS: 56 pages × 6 largeurs, canonical/hreflang, liens, footer avec adresse et SIRET, langues équivalentes, guides et filtres anglais, devis prérempli.');
 })();

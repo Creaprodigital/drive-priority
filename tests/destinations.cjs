@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  const base = 'http://localhost:8080';
+  const base = 'http://localhost:3000';
   await page.goto(base + '/destinations');
   if (await page.locator('.journey-card').count() !== 12) throw Error('12 destinations attendues');
   const routes = await page.locator('.journey-card h3 a').evaluateAll(items => items.map(item => item.getAttribute('href')));

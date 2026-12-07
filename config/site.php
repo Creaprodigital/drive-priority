@@ -8,10 +8,26 @@ if (is_file($private)) {
  }
 }
 
+// Ne jamais déduire les URL SEO du Host HTTP ou d’un serveur de développement.
+// Une ancienne valeur localhost est ignorée, y compris dans config/local.php.
+$publicUrl='https://drive-priority.fr';
+$configuredUrl=rtrim(trim(getenv('SITE_URL') ?: ''), '/');
+$parts=parse_url($configuredUrl);
+$host=strtolower($parts['host'] ?? '');
+if (filter_var($configuredUrl,FILTER_VALIDATE_URL)
+ && ($parts['scheme'] ?? '')==='https'
+ && str_contains($host,'.') && !filter_var($host,FILTER_VALIDATE_IP)
+ && !preg_match('/(?:^|\.)(?:localhost|local|test|invalid|example)$/', $host)
+ && !isset($parts['user']) && !isset($parts['pass']) && !isset($parts['port'])
+ && !isset($parts['path']) && !isset($parts['query']) && !isset($parts['fragment'])) {
+ $publicUrl=$configuredUrl;
+}
+
 return [
- 'brand'=>'DRIVER PRIORITY', 'company'=>'DRIVE PRIORITY',
+ 'brand'=>'Driver Priority', 'company'=>'DRIVE PRIORITY',
  'siren'=>'942837154', 'siret'=>'94283715400015', 'capital'=>'1 000,00 €', 'vat'=>'FR10942837154',
  'address'=>'8 rue de Cergy, 95520 Osny, France', 'phone'=>'+33 6 08 05 62 75', 'tel'=>'+33608056275', 'email'=>'drivepriority1@icloud.com',
- 'url'=>rtrim(getenv('SITE_URL') ?: 'http://localhost:8080', '/'),
+ 'postal_address'=>['streetAddress'=>'8 rue de Cergy','postalCode'=>'95520','addressLocality'=>'Osny','addressRegion'=>'Île-de-France','addressCountry'=>'FR'],
+ 'url'=>$publicUrl,
  'updated'=>'10 novembre 2026',
 ];
