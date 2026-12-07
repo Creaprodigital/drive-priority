@@ -169,6 +169,22 @@ class Smoke(unittest.TestCase):
     main=re.search(r'<main.*?</main>',body,re.S)[0]
     words=html.unescape(re.sub('<[^>]+>',' ',main)).split()
     self.assertGreaterEqual(len(words),300,path)
+ def test_verified_legal_identity(self):
+  c=Client(8090)
+  for path in ['/mentions-legales','/en/legal-notice']:
+   body=c.get(path)[1]
+   plain=html.unescape(re.sub('<[^>]+>',' ',body))
+   for value in ['Société par actions simplifiée (SAS)','942 837 154 RCS Pontoise','Manuel Semedo da Veiga','HOSTINGER INTERNATIONAL LIMITED','61 Lordou Vironos str., 6023 Larnaca','compliance@hostinger.com']:
+    self.assertIn(value,plain)
+   self.assertNotRegex(body,r'__[A-Z_]+__')
+   self.assertIn('noindex, follow',body)
+  english=c.get('/en/legal-notice')[1]
+  self.assertIn('Publication director: Manuel Semedo da Veiga, company president.',html.unescape(re.sub('<[^>]+>',' ',english)))
+  self.assertNotIn('Directeur de la publication :',english)
+  for path in ['/cgv','/en/terms-and-conditions']:
+   body=c.get(path)[1]
+   self.assertIn('Société par actions simplifiée (SAS)',html.unescape(re.sub('<[^>]+>',' ',body)))
+   self.assertNotRegex(body,r'__[A-Z_]+__')
  def test_cache_headers_and_versioned_backgrounds(self):
   c=Client(8090)
   response=c.opener.open(c.base+'/')
