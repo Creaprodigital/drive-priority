@@ -25,7 +25,7 @@
   </article>
  <?php endforeach; ?>
  </div>
- <p class="muted journey-illustrations">Visuels d’illustration créés pour Driver Priority. Accès, visites et activités à confirmer selon votre programme.</p>
+ <p class="muted journey-illustrations">Visuels d’illustration créés pour Drive Priority. Accès, visites et activités à confirmer selon votre programme.</p>
 </section>
 <section class="journey-custom"><div class="container journey-custom-grid"><span class="journey-custom-icon"><?= icon('pin') ?></span><div><p class="eyebrow">LE VOYAGE NE S’ARRÊTE PAS À CETTE SÉLECTION</p><h2>Une autre adresse en tête ?</h2><p>Partagez vos étapes, votre date et le nombre de voyageurs. Nous étudierons le transport et les conditions adaptées à votre projet.</p></div><a class="button" href="/contact?service=Mise%20%C3%A0%20disposition&amp;destination=Itin%C3%A9raire%20personnalis%C3%A9">Composer mon itinéraire <?= icon('arrow') ?></a></div></section>
 <section class="section container journey-how"><p class="eyebrow">BIEN PRÉPARER VOTRE ESCAPADE</p><h2>Votre programme se construit ensemble.</h2><div class="journey-steps"><div><span>01</span><h3>Votre envie</h3><p>Indiquez la destination, la date, le point de départ et votre groupe.</p></div><div><span>02</span><h3>Votre proposition</h3><p>Le trajet, le véhicule, les horaires et le prix sont précisés sur devis.</p></div><div><span>03</span><h3>Votre confirmation</h3><p>Le déplacement est organisé après confirmation explicite de la prestation.</p></div></div><p class="muted">Les visites guidées, billets, repas et dégustations ne sont pas inclus par défaut. Les modalités d’attente, les étapes et le retour sont à confirmer avant réservation.</p></section>

@@ -32,8 +32,8 @@ function processContact(array $site): array {
   $security=getenv('SMTP_SECURITY')?:'tls';
   if (!in_array($security,['tls','ssl'],true)) throw new RuntimeException('TLS required');
   $m->SMTPSecure=$security; $m->SMTPAuth=(bool)getenv('SMTP_USER'); $m->Username=getenv('SMTP_USER')?:''; $m->Password=getenv('SMTP_PASSWORD')?:'';
-  $m->Timeout=15; $m->CharSet='UTF-8'; $m->setFrom(getenv('SMTP_FROM'),'Driver Priority'); $m->addAddress(getenv('CONTACT_TO')); $m->addReplyTo($data['email'],$data['name']);
-  $m->Subject='Demande depuis le site Driver Priority'; $m->Body=implode("\n",array_map(fn($k,$v)=>$k.': '.$v,array_keys($data),$data)); $m->send();
+  $m->Timeout=15; $m->CharSet='UTF-8'; $m->setFrom(getenv('SMTP_FROM'),$site['brand']); $m->addAddress(getenv('CONTACT_TO')); $m->addReplyTo($data['email'],$data['name']);
+  $m->Subject='Demande depuis le site '.$site['brand']; $m->Body=implode("\n",array_map(fn($k,$v)=>$k.': '.$v,array_keys($data),$data)); $m->send();
   $_SESSION['csrf']=bin2hex(random_bytes(32)); return [[],[],true];
  } catch (Throwable $e) { return [$data,['form'=>'L’envoi a échoué. Réessayez plus tard ou appelez-nous. Aucun envoi n’a pu être confirmé.'],false]; }
 }

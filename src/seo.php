@@ -1,12 +1,12 @@
 <?php
 // Titres de recherche distincts des titres courts utilisés dans la navigation.
 $seoTitles=[
- '/'=>'Chauffeur privé Paris & Île-de-France',
- '/services'=>'Services de chauffeur privé à Paris',
- '/services/transfert-aeroports'=>'Transfert aéroport CDG, Orly & Beauvais avec chauffeur',
- '/services/transfert-gares'=>'Transfert gares de Paris avec chauffeur privé',
- '/services/mise-a-disposition'=>'Chauffeur privé à disposition à Paris',
- '/vehicules'=>'Berlines Mercedes & van avec chauffeur à Paris',
+ '/'=>'VTC Paris & Île-de-France : chauffeur privé',
+ '/services'=>'Services VTC à Paris : transferts & mise à disposition',
+ '/services/transfert-aeroports'=>'Transfert VTC aéroport CDG, Orly & Beauvais',
+ '/services/transfert-gares'=>'Transfert VTC gares de Paris avec chauffeur privé',
+ '/services/mise-a-disposition'=>'VTC à disposition à Paris : chauffeur à l’heure',
+ '/vehicules'=>'Véhicules VTC à Paris : berlines Mercedes & van',
  '/contact'=>'Devis chauffeur privé Paris & transferts aéroports',
  '/faq'=>'FAQ chauffeur privé : réservation, tarifs & bagages',
 ];
@@ -26,6 +26,23 @@ $destinationTitles=[
 ];
 foreach($destinationTitles as $key=>$value) $seoTitles['/destinations/'.$key]=$value;
 $seoTitle=($seoTitles[$path] ?? $title).' | '.$site['brand'];
+$pageHeadings=[
+ '/services'=>'Services VTC à Paris & en Île-de-France',
+ '/services/transfert-aeroports'=>'Transfert VTC aéroports CDG, Orly et Beauvais',
+ '/services/transfert-gares'=>'Transfert VTC vers les gares de Paris',
+ '/services/mise-a-disposition'=>'VTC à disposition à Paris',
+ '/vehicules'=>'Véhicules VTC : berlines Mercedes et van',
+];
+$title=$pageHeadings[$path] ?? $title;
+$seoDescriptions=[
+ '/'=>'VTC à Paris et en Île-de-France : transferts aéroports, gares et chauffeur privé à disposition. Devis personnalisé et véhicule confirmé avant réservation.',
+ '/services'=>'Découvrez nos services VTC à Paris : CDG, Orly, gares et chauffeur à l’heure ou à la journée. Trajet, véhicule et prix précisés dans votre devis.',
+ '/services/transfert-aeroports'=>'Transfert VTC entre Paris, CDG, Orly, Le Bourget ou Beauvais. Point de rendez-vous convenu à l’avance et devis adapté aux passagers et aux bagages.',
+ '/services/transfert-gares'=>'VTC vers les gares de Paris : Gare du Nord, Lyon, Montparnasse et autres gares. Rendez-vous organisé selon votre train, vos adresses et vos bagages.',
+ '/services/mise-a-disposition'=>'VTC avec chauffeur à disposition à Paris, à l’heure, à la demi-journée ou à la journée. Plusieurs arrêts possibles et programme défini sur devis.',
+ '/vehicules'=>'Berlines Mercedes Classe C, Classe E et van Classe V pour vos trajets VTC à Paris. Comparez les capacités indicatives et demandez un véhicule adapté.',
+];
+$description=$seoDescriptions[$path] ?? $description;
 $pageUrl=$site['url'].languagePath($path,$lang);
 
 // Reprendre exclusivement les questions et réponses affichées sur cette page.
@@ -56,7 +73,7 @@ $structuredData=[
   ],
   [
    '@type'=>'TaxiService','@id'=>$site['url'].'/#chauffeur-service',
-   'name'=>'Driver Priority — Chauffeur privé VTC','provider'=>['@id'=>$businessId],
+   'name'=>'Drive Priority — Chauffeur privé VTC','provider'=>['@id'=>$businessId],
    'serviceType'=>'Chauffeur privé VTC sur réservation',
    'areaServed'=>[
     ['@type'=>'City','name'=>'Paris'],

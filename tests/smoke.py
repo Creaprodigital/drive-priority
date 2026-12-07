@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 PHP=os.environ.get('PHP_BIN','php')
+LEGAL_PATHS=['/mentions-legales','/politique-confidentialite','/cgv','/en/legal-notice','/en/privacy-policy','/en/terms-and-conditions']
 class Client:
  def __init__(self,port):
   self.base=f'http://127.0.0.1:{port}'; self.opener=url.build_opener(url.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -66,8 +67,9 @@ class Smoke(unittest.TestCase):
  def test_routes_and_metadata(self):
   c=Client(8090); status,body=c.get('/sitemap.xml');self.assertEqual(status,200)
   urls=ET.fromstring(body); titles=set(); descriptions=set()
-  for el in urls:
-   path=parse.urlparse(el[0].text).path; status,body=c.get(path);self.assertEqual(status,200,path)
+  self.assertEqual(len(urls),50)
+  for path in [parse.urlparse(el[0].text).path for el in urls]+LEGAL_PATHS:
+   status,body=c.get(path);self.assertEqual(status,200,path)
    self.assertEqual(len(re.findall('<h1[ >]',body)),1,path)
    title=re.search('<title>(.*?)</title>',body)[1];self.assertNotIn(title,titles);titles.add(title)
    desc=re.search('name="description" content="([^"]+)"',body)[1];self.assertNotIn(desc,descriptions);descriptions.add(desc)
@@ -124,9 +126,49 @@ class Smoke(unittest.TestCase):
    self.assertIn('8 rue de Cergy',footer);self.assertIn('94283715400015',footer)
   for image in image_paths:self.assertEqual(c.opener.open(c.base+image).status,200)
   body=c.get('/destinations/versailles')[1]
-  self.assertIn('Chauffeur privé Paris → Versailles | Driver Priority',body)
+  self.assertIn('Chauffeur privé Paris → Versailles | Drive Priority',body)
   self.assertIn('hors Île-de-France',c.get('/services/transfert-aeroports')[1])
   self.assertIn('noindex, follow',c.get('/inconnue')[1])
+ def test_legal_drafts_excluded_from_indexing(self):
+  c=Client(8090);sitemap=c.get('/sitemap.xml')[1]
+  robotstxt=c.get('/robots.txt')[1]
+  for path in LEGAL_PATHS:
+   with self.subTest(path=path):
+    response=c.opener.open(c.base+path)
+    self.assertEqual(response.status,200)
+    self.assertEqual(response.headers.get('X-Robots-Tag'),'noindex, follow')
+    body=response.read().decode()
+    self.assertIn('<meta name="robots" content="noindex, follow">',body)
+    self.assertIn('https://drive-priority.fr'+path,body)
+    self.assertNotIn('https://drive-priority.fr'+path+'<',sitemap)
+    self.assertNotIn('application/ld+json',body)
+    self.assertNotIn('Disallow: '+path,robotstxt)
+    description=html.unescape(re.search(r'name="description" content="([^"]+)"',body)[1])
+    self.assertNotRegex(description,r'(?i)projet|à compléter|à valider|draft|to be completed|to be validated')
+  # Ne pas masquer les avertissements ni prétendre que les textes ont été validés.
+  self.assertIn('Document à compléter et à valider',c.get('/cgv')[1])
+  response=c.opener.open(c.base+'/services')
+  self.assertIsNone(response.headers.get('X-Robots-Tag'))
+  self.assertNotIn('name="robots" content="noindex',response.read().decode())
+ def test_brand_email_and_vtc_content(self):
+  c=Client(8090)
+  sitemap=ET.fromstring(c.get('/sitemap.xml')[1])
+  for entry in sitemap:
+   path=parse.urlparse(entry[0].text).path;body=c.get(path)[1]
+   self.assertNotRegex(body,r'(?i)driver priority|DRIVER <b>PRIORITY|icloud\.com')
+   self.assertIn('mailto:contact@drive-priority.fr',body)
+   data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',body,re.S)[1])['@graph']
+   business=next(x for x in data if x['@type']=='LocalBusiness')
+   self.assertEqual(business['name'],'Drive Priority')
+   self.assertEqual(business['email'],'contact@drive-priority.fr')
+  for path in ['/','/services','/vehicules','/services/transfert-aeroports','/services/transfert-gares','/services/mise-a-disposition','/en','/en/services','/en/vehicles','/en/services/airport-transfers','/en/services/station-transfers','/en/services/hourly-chauffeur']:
+   body=c.get(path)[1]
+   self.assertIn('VTC',re.search(r'<title>(.*?)</title>',body)[1])
+   self.assertIn('VTC',re.search(r'<h1[^>]*>(.*?)</h1>',body,re.S)[1])
+   if path in ['/','/services','/vehicules','/en','/en/services','/en/vehicles']:
+    main=re.search(r'<main.*?</main>',body,re.S)[0]
+    words=html.unescape(re.sub('<[^>]+>',' ',main)).split()
+    self.assertGreaterEqual(len(words),300,path)
  def test_cache_headers_and_versioned_backgrounds(self):
   c=Client(8090)
   response=c.opener.open(c.base+'/')
