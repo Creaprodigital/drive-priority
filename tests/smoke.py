@@ -145,8 +145,13 @@ class Smoke(unittest.TestCase):
     self.assertNotIn('Disallow: '+path,robotstxt)
     description=html.unescape(re.search(r'name="description" content="([^"]+)"',body)[1])
     self.assertNotRegex(description,r'(?i)projet|à compléter|à valider|draft|to be completed|to be validated')
-  # Ne pas masquer les avertissements ni prétendre que les textes ont été validés.
-  self.assertIn('Document à compléter et à valider',c.get('/cgv')[1])
+  # Retirer les annotations éditoriales sans modifier les faits ou prétendre à une validation.
+  for path in LEGAL_PATHS:
+   body=c.get(path)[1]
+   plain=html.unescape(re.sub('<[^>]+>',' ',body))
+   self.assertNotRegex(plain,r'(?i)à compléter|à valider|à renseigner|reste à vérifier|restent à vérifier|to complete|to be completed|to be validated|still needs to be verified|draft document')
+  self.assertIn('La société ne dispose actuellement pas d’un médiateur',c.get('/cgv')[1])
+  self.assertIn('currently has no designated consumer mediator',c.get('/en/terms-and-conditions')[1])
   response=c.opener.open(c.base+'/services')
   self.assertIsNone(response.headers.get('X-Robots-Tag'))
   self.assertNotIn('name="robots" content="noindex',response.read().decode())
