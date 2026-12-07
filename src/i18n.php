@@ -31,7 +31,7 @@ function translateText(string $text): string {
  static $catalogue;
  if ($catalogue===null) {
   $replacements=[];
-  foreach(['company','address','phone','email'] as $key) $replacements['__'.strtoupper($key).'__']=$site[$key];
+  foreach(['siret','siren','vat','capital','company','address','phone','email','legal_form','rcs','publication_director','host_name','host_address','host_email'] as $key) $replacements['__'.strtoupper($key).'__']=$site[$key];
   $catalogue=[];
   foreach(json_decode(file_get_contents(__DIR__.'/translations/en.json'),true,512,JSON_THROW_ON_ERROR) as $source=>$translation) {
    $catalogue[strtr($source,$replacements)]=strtr($translation,$replacements);

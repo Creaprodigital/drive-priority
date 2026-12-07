@@ -16,7 +16,7 @@ $site=require __DIR__.'/config/site.php';
 require __DIR__.'/src/i18n.php';
 require __DIR__.'/src/content.php'; require __DIR__.'/src/legal.php'; require __DIR__.'/src/destinations.php'; require __DIR__.'/src/guides.php';
 function siteText(array $items, array $site): array {
- $replacements=[]; foreach(['siret','siren','vat','capital','address','phone','company','email'] as $key) $replacements['__'.strtoupper($key).'__']=$site[$key];
+ $replacements=[]; foreach(['siret','siren','vat','capital','address','phone','company','email','legal_form','rcs','publication_director','host_name','host_address','host_email'] as $key) $replacements['__'.strtoupper($key).'__']=$site[$key];
  foreach($items as $key=>$value) $items[$key]=is_array($value)?siteText($value,$site):strtr($value,$replacements);
  return $items;
 }
